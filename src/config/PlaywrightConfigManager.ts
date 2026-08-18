@@ -14,6 +14,12 @@ export class PlaywrightConfigManager {
   /** Root directory containing tests. */
   static readonly TEST_DIR = PathConstants.TEST_DIR;
 
+  /** Path to global setup module. */
+  static readonly GLOBAL_SETUP_PATH = PathConstants.GLOBAL_SETUP_PATH;
+
+  /** Path to global teardown module. */
+  static readonly GLOBAL_TEARDOWN_PATH = PathConstants.GLOBAL_TEARDOWN_PATH;
+
   // ============================================================================
   // Environment & Execution Controls
   // ============================================================================

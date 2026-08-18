@@ -40,7 +40,8 @@
     "skipLibCheck": true,
     "paths": {
       "@playwright-config-manager": ["./src/config/PlaywrightConfigManager.ts"],
-      "@constants": ["./src/support/constants/Constants.ts"]
+      "@constants": ["./src/support/constants/Constants.ts"],
+      "@logger": ["./src/logger/Logger.ts"]
     }
   },
   "include": ["tests/**/*.ts", "playwright.config.ts", "src/**/*.ts", "src/**/*.mjs"],

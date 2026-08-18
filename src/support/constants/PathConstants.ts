@@ -3,6 +3,8 @@
 export const PathConstants = {
   // Directory & Folder Paths
   TEST_DIR: './tests',
+  GLOBAL_SETUP_PATH: './src/config/global/global-setup.ts',
+  GLOBAL_TEARDOWN_PATH: './src/config/global/global-teardown.ts',
   // FOLDER_ARTIFACTS: 'artifacts',
   // FOLDER_DOWNLOAD: `${FOLDER_REPORTS}/downloads`,
   // FOLDER_REPORTS,
