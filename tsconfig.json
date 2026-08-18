@@ -37,10 +37,11 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true
-    // "paths": {
-    //   "@actions/*": ["./src/actions/*"],
-    // }
+    "skipLibCheck": true,
+    "paths": {
+      "@playwright-config-manager": ["./src/config/PlaywrightConfigManager.ts"],
+      "@constants": ["./src/support/constants/Constants.ts"]
+    }
   },
   "include": ["tests/**/*.ts", "playwright.config.ts", "src/**/*.ts", "src/**/*.mjs"],
   "exclude": ["node_modules", "dist"]
