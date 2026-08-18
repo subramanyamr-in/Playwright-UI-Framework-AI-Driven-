@@ -12,7 +12,7 @@ export const PathConstants = {
   // FOLDER_VIDEOS: './videos/',
 
   // Log Paths
-  // LOG_FOLDER_PATH: 'logFiles',
+  LOG_FOLDER_PATH: 'logFiles',
 
   // Report & Result Paths
   HTML_REPORTS_PATH: 'html',
