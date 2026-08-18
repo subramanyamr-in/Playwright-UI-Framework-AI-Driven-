@@ -85,10 +85,10 @@ export class PlaywrightConfigHelper {
 
   /**
    * Determines whether tests should run in headless mode.
-   * @returns `true` if `HEADLESS` environment variable is set to `'true'`.
+   * @returns `true` unless `HEADLESS` environment variable is explicitly set to `'false'`.
    */
   static isHeadless(): boolean {
-    return process.env.HEADLESS === 'true';
+    return process.env.HEADLESS !== 'false';
   }
 
   // ============================================================================
@@ -280,7 +280,10 @@ export class PlaywrightConfigHelper {
    * @returns Sanitized URL string without trailing slashes.
    */
   static parseUrl(key: string, friendlyName: string): string {
-    const val = process.env[key];
+    let val = process.env[key]?.trim();
+    if (val) {
+      val = val.replace(/^["']+|["']+$/g, '').trim();
+    }
     if (val && z.string().url().safeParse(val).success) {
       return val.replace(/\/+$/, '');
     }
