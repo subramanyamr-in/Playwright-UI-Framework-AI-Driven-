@@ -9,7 +9,8 @@ node_modules/
 /playwright/.cache/
 /playwright/.auth/
 /reports/
-/docs/
+/docs/*
+!docs/agent-prompt.md
 
 
 # Environment & Secrets
