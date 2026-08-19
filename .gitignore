@@ -10,6 +10,7 @@ node_modules/
 /playwright/.auth/
 /reports/
 
+
 # Environment & Secrets
 .env
 .env.local

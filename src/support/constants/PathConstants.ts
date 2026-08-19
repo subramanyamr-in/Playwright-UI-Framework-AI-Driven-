@@ -23,7 +23,8 @@ export const PathConstants = {
   ORDERED_RESULTS_PATH: 'ordered-results',
   BLOB_REPORTS_PATH: 'blob-report',
   STORAGE_STATE_PATH: 'auth/storageState.json',
-  // ALLURE_REPORTS_PATH: 'allure-results',
-  // ORDERED_SUMMARY_HTML_PATH: 'ordered-summary.html',
-  // ORDERED_SUMMARY_JSON_PATH: 'ordered-summary.json',
+  ALLURE_RESULTS_PATH: 'allure-results',
+  ALLURE_REPORTS_PATH: 'allure-report',
+  FLAKY_REPORTS_PATH: 'flaky-report',
+  FOLDER_REPORTS: 'reports',
 } as const;

@@ -101,6 +101,7 @@ export class PlaywrightConfigHelper {
   static getDefaultReporters(): ReporterDescription[] {
     return [
       ['list'],
+      [path.resolve(process.cwd(), 'src/helper/reporting/CustomReporterConfig.ts')],
       [
         'html',
         {
@@ -112,6 +113,19 @@ export class PlaywrightConfigHelper {
       ],
       ['junit', { outputFile: this.getReportPath(PathConstants.JUNIT_REPORTS_PATH) }],
       ['json', { outputFile: this.getReportPath(PathConstants.JSON_REPORTS_PATH) }],
+      [
+        'allure-playwright',
+        {
+          detail: true,
+          resultsDir: this.getReportPath(PathConstants.ALLURE_RESULTS_PATH),
+          suiteTitle: true,
+          environmentInfo: {
+            Framework: 'Playwright TypeScript',
+            NodeVersion: process.version,
+            Platform: process.platform,
+          },
+        },
+      ],
     ];
   }
 

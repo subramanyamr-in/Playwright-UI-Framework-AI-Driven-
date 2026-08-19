@@ -1,18 +1,54 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@fixtures/index.js';
+import { AllureReporter, StepRunner } from '@helper/reporting/index.js';
 
-test('has title', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+test.describe('Playwright Documentation Portal', () => {
+  test('has title and validates homepage metadata', async ({ page }) => {
+    await AllureReporter.attachMetadata({
+      epic: 'Web UI Automation',
+      feature: 'Documentation Homepage',
+      story: 'Title Validation',
+      severity: 'critical',
+      owner: 'QA Automation Team',
+      tags: ['SmokeTest', 'UI'],
+      issues: [{ id: 'JIRA-101' }],
+    });
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
-});
+    await StepRunner.run('Navigate to Playwright homepage', async () => {
+      await page.goto('https://playwright.dev/');
+    });
 
-test('get started link', async ({ page }) => {
-  await page.goto('https://playwright.dev/');
+    await StepRunner.run('Verify homepage title', async () => {
+      await expect(page).toHaveTitle(/Playwright/);
+    });
 
-  // Click the get started link.
-  await page.getByRole('link', { name: 'Get started' }).click();
+    await AllureReporter.attachJSON('Navigation Summary', {
+      url: page.url(),
+      title: await page.title(),
+      status: 'Passed',
+    });
+  });
 
-  // Expects page to have a heading with the name of Installation.
-  await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+  test('get started link navigates to installation guide', async ({ page }) => {
+    await AllureReporter.attachMetadata({
+      epic: 'Web UI Automation',
+      feature: 'Documentation Navigation',
+      story: 'Get Started Flow',
+      severity: 'normal',
+      owner: 'QA Automation Team',
+      tags: ['Regression', 'UI'],
+      issues: [{ id: 'JIRA-102' }],
+    });
+
+    await StepRunner.run('Navigate to homepage', async () => {
+      await page.goto('https://playwright.dev/');
+    });
+
+    await StepRunner.run('Click Get Started link', async () => {
+      await page.getByRole('link', { name: 'Get started' }).click();
+    });
+
+    await StepRunner.run('Verify Installation heading visibility', async () => {
+      await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+    });
+  });
 });

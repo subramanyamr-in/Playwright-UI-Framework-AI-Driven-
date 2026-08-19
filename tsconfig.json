@@ -41,7 +41,9 @@
     "paths": {
       "@playwright-config-manager": ["./src/config/PlaywrightConfigManager.ts"],
       "@constants": ["./src/support/constants/Constants.ts"],
-      "@logger": ["./src/logger/Logger.ts"]
+      "@logger": ["./src/logger/Logger.ts"],
+      "@helper/*": ["./src/helper/*"],
+      "@fixtures/*": ["./src/fixtures/*"]
     }
   },
   "include": ["tests/**/*.ts", "playwright.config.ts", "src/**/*.ts", "src/**/*.mjs"],

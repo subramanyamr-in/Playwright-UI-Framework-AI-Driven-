@@ -7,7 +7,11 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "report:allure:generate": "tsx src/helper/reporting/GenerateReports.ts allure",
+    "report:allure:open": "tsx src/helper/reporting/GenerateReports.ts allure --open",
+    "report:allure": "npm run report:allure:generate && npm run report:allure:open",
+    "report:flaky": "tsx src/helper/reporting/GenerateReports.ts flaky"
   },
   "keywords": [],
   "author": "",
@@ -17,6 +21,9 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.62.1",
     "@types/node": "^26.2.0",
+    "@types/xml2js": "^0.4.14",
+    "allure-commandline": "^2.43.0",
+    "allure-playwright": "^3.10.2",
     "eslint": "^10.8.1",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-playwright": "^2.11.0",
@@ -24,8 +31,11 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.3.0",
     "prettier": "^3.9.6",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.23.12",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.67.0"
+    "typescript-eslint": "^8.67.0",
+    "xml2js": "^0.6.2"
   },
   "lint-staged": {
     "*.{ts,js}": [
