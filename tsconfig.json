@@ -41,9 +41,19 @@
     "paths": {
       "@playwright-config-manager": ["./src/config/PlaywrightConfigManager.ts"],
       "@constants": ["./src/support/constants/Constants.ts"],
-      "@logger": ["./src/logger/Logger.ts"],
+      "@logger": ["./src/helper/logger/Logger.ts"],
       "@helper/*": ["./src/helper/*"],
-      "@fixtures/*": ["./src/fixtures/*"]
+      "@fixtures/*": ["./src/fixtures/*"],
+      "@support/*": ["./src/support/*"],
+      "@config/*": ["./src/config/*"],
+      "@enums": ["./src/support/enums/index.ts"],
+      "@enums/*": ["./src/support/enums/*"],
+      "@pages/*": ["./src/pages/*"],
+      "@locators/*": ["./src/support/locators/*"],
+      "@utils": ["./src/utils/index.ts"],
+      "@utils/*": ["./src/utils/*"],
+      "@test-data": ["./src/test-data/index.ts"],
+      "@test-data/*": ["./src/test-data/*"]
     }
   },
   "include": ["tests/**/*.ts", "playwright.config.ts", "src/**/*.ts", "src/**/*.mjs"],

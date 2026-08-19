@@ -1,8 +1,8 @@
-import { test, expect } from '@fixtures/index.js';
+import { test } from '@fixtures/UiFixture.js';
 import { AllureReporter, StepRunner } from '@helper/reporting/index.js';
 
 test.describe('Playwright Documentation Portal', () => {
-  test('has title and validates homepage metadata', async ({ page }) => {
+  test('has title and validates homepage metadata', async ({ pageActions, assertUtils }) => {
     await AllureReporter.attachMetadata({
       epic: 'Web UI Automation',
       feature: 'Documentation Homepage',
@@ -14,21 +14,25 @@ test.describe('Playwright Documentation Portal', () => {
     });
 
     await StepRunner.run('Navigate to Playwright homepage', async () => {
-      await page.goto('https://playwright.dev/');
+      await pageActions.gotoURL('https://playwright.dev/', 'Playwright Homepage');
     });
 
     await StepRunner.run('Verify homepage title', async () => {
-      await expect(page).toHaveTitle(/Playwright/);
+      await assertUtils.assertPageTitle(pageActions.getPage(), /Playwright/, 'Homepage Title');
     });
 
     await AllureReporter.attachJSON('Navigation Summary', {
-      url: page.url(),
-      title: await page.title(),
+      url: await pageActions.getCurrentUrl(),
+      title: await pageActions.getTitle(),
       status: 'Passed',
     });
   });
 
-  test('get started link navigates to installation guide', async ({ page }) => {
+  test('get started link navigates to installation guide', async ({
+    pageActions,
+    assertUtils,
+    page,
+  }) => {
     await AllureReporter.attachMetadata({
       epic: 'Web UI Automation',
       feature: 'Documentation Navigation',
@@ -40,7 +44,7 @@ test.describe('Playwright Documentation Portal', () => {
     });
 
     await StepRunner.run('Navigate to homepage', async () => {
-      await page.goto('https://playwright.dev/');
+      await pageActions.gotoURL('https://playwright.dev/', 'Playwright Homepage');
     });
 
     await StepRunner.run('Click Get Started link', async () => {
@@ -48,7 +52,10 @@ test.describe('Playwright Documentation Portal', () => {
     });
 
     await StepRunner.run('Verify Installation heading visibility', async () => {
-      await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
+      await assertUtils.assertVisible(
+        page.getByRole('heading', { name: 'Installation' }),
+        'Installation Heading'
+      );
     });
   });
 });

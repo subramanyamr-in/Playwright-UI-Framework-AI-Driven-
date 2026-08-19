@@ -51,6 +51,25 @@ export default defineConfig([
         },
       ],
 
+      // Playwright assertion rules
+      'playwright/expect-expect': [
+        'warn',
+        {
+          assertFunctionNames: [
+            'expect',
+            'assertPageTitle',
+            'assertVisible',
+            'assertTrue',
+            'assertFalse',
+            'assertEquals',
+            'assertUtils.*',
+            'AssertUtils.*',
+            '*.assert*',
+            'assert*',
+          ],
+        },
+      ],
+
       // Playwright tag rules
       'playwright/valid-test-tags': ['error', { allowedTags: ALLOWED_TAGS }],
       'no-restricted-syntax': [

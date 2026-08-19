@@ -267,4 +267,13 @@ export class AllureReporter {
       await allure.tags(...tags);
     }
   }
+
+  /**
+   * Log environment information to Logger.
+   */
+  static logEnvironmentInfo(): void {
+    Logger.info(`Environment: ${process.env.NODE_ENV || 'local'}`);
+    Logger.info(`Platform: ${process.platform}`);
+    Logger.info(`Node Version: ${process.version}`);
+  }
 }

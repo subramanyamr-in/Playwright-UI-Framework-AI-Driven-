@@ -264,7 +264,7 @@ export default class CustomReporterConfig implements Reporter {
     const thin = '─'.repeat(58);
 
     console.log(`\n${line}`);
-    console.log('   🔍 TEST RELIABILITY MONITOR SUMMARY');
+    console.log('   📊 TEST FLAKINESS & RELIABILITY SUMMARY');
     console.log(line);
     console.log(`  Tests tracked : ${summary.totalTests}`);
     console.log(`  Stable        : ${summary.stableTests}`);

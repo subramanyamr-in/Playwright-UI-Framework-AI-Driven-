@@ -9,4 +9,5 @@ export const SetupConstants = {
   DEBUG: 'debug',
   WARN: 'warn',
   ERROR: 'error',
+  TEST_TIMEOUT: 10 * 60 * 1000,
 } as const;
